@@ -1,0 +1,54 @@
+{% extends 'procesos/base.html' %}
+
+{% block title %}Subir y Procesar Facturas{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 800px; background-color:  #0F9588;">
+    <h5 class="mb-4 text-center text-white">📄 Reporte de Consulta de CXP</h5>
+
+    <form method="post" enctype="multipart/form-data" class="p-4 bg-white border rounded shadow-sm">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="id_archivo" class="form-label me-2"><h6 class="mb-2 text-center">Archivo Excel : </h6></label>
+            {{ form.archivo }}
+        </div>
+
+        <button type="submit"
+            style="background-color: #0F9588; color: white; border: none; padding: 10px 20px; border-radius: 5px;">
+            Procesar archivo </button>
+    </form>
+    
+    {% if archivo_generado%}
+    <div class="mt-4 alert alert-success">
+        ✅ Archivo procesado correctamente. Puedes descargarlo :
+        <form method="get" action="{% url 'estados_cxp:descargar_plano' archivo_generado %}">
+            <button class="btn btn-success mt-2" type="submit">📥 Descargar archivo generado</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-danger mt-4">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if form.errors %}
+    <div class="mt-3 alert alert-danger">
+        <strong>⚠️ Se encontraron errores en el formulario:</strong>
+        <ul>
+            {% for field in form %}
+            {% for error in field.errors %}
+            <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+            {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+
+</div>
+{% endblock %}

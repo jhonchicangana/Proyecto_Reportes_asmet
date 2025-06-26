@@ -1,0 +1,16 @@
+# Entornos virtuales
+venv/
+env/
+*.pyc
+__pycache__/
+
+# Archivos de configuración local
+*.env
+.env
+.DS_Store
+
+# Archivos de base de datos temporales
+*.sqlite3
+
+# Archivos de subida temporal o de descarga
+descargas/

@@ -1,0 +1,54 @@
+{% extends 'procesos/base.html' %}
+
+{% block content %}
+<!-- aquí va el formulario como ya lo tienes -->
+{% load static %}
+    <!--<div class="container mt-5">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">-->
+<div class="mx-auto" style="max-width: 800px; background-color: #0F9588;">            
+                <h5 class="mb-4 text-center text-white">🧾 Generar Plano Subsidiado</h5>
+        <div class="card-body">
+                {% if resultado %}
+                <div class="alert alert-success">{{ resultado }}</div>
+                {% elif error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+            <!--<form method="post" novalidate>
+                    {% csrf_token %}-->
+                <form method="post" enctype="multipart/form-data" class="p-4 bg-white border rounded shadow-sm">
+                    <div class="mb-3">
+                        <label for="id_valor_validacion" class="form-label"><h6 class="mb-2 text-center">Ingrese Valor Total sin puntos ni comas : </h6> </label>
+                        {{ form.valor_validacion }}
+                    </div>
+                    
+
+                    <div class="mb-1">
+                        <label for="id_fecha_pago" class="form-label"><h6 class="mb-2 text-center">Fecha de Pago : </h6> </label>
+                        {{ form.fecha_pago }}
+                    </div>
+                    <div class="mb-1">
+                        <label for="id_fecha_autorizacion" class="form-label"><h6 class="mb-2 text-center">Fecha de Autorización : </h6> </label>
+                        {{ form.fecha_autorizacion }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_tipos_operacion" class="form-label"><h6 class="mb-2 text-center">Tipos de Operación : </h6> </label>
+                        {{ form.tipos_operacion }}
+                    </div>
+                    <button type="submit" style="background-color: #0F9588; color: white; border: none; padding: 10px 20px; border-radius: 5px;">Generar Plano</button>
+                    {% if archivo_generado %}
+                    <div class="alert alert-info mt-3">
+                        El archivo ha sido generado correctamente.
+                        <a href="{% url 'planos_gdc:descargar_plano' archivo_generado %}" class="btn btn-outline-primary btn-sm ms-2">
+                            Descargar {{ archivo_generado }}
+                        </a>
+                    </div>
+                    {% endif %}
+                </form>
+            <!--</form>-->
+        </div>
+        
+    </div>
+    {% endblock %}
+</div>    
