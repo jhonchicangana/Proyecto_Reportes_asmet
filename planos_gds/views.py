@@ -10,14 +10,14 @@ def generar_plano(request):
     error = None
 
     if request.method == 'POST':
-        form = PlanoForm(request.POST)
+        form = PlanoGsForm(request.POST)
         if form.is_valid():
             fecha_pago = form.cleaned_data['fecha_pago'].strftime('%d/%m/%Y')
             fecha_aut = form.cleaned_data['fecha_autorizacion'].strftime('%d/%m/%Y')
             tipos_operacion = form.cleaned_data['tipos_operacion']
             #valor_validacion = form.cleaned_data['valor_validacion']
 
-            output_file, error = procesamiento_planogdc.process_file(
+            output_file, error = Procesamiento_gs.process_file(
                 fecha_pago_param=fecha_pago,
                 fecha_aut_param=fecha_aut,
                 top_codi_param=tipos_operacion

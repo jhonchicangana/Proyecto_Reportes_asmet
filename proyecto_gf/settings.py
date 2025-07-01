@@ -13,6 +13,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 import oracledb
 #from decouple import config
+from decouple import Config, RepositoryEnv
+from pathlib import Path
 
 oracledb.init_oracle_client()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -23,9 +25,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure--o4195r3iq2hum1r^54!vq%wdd_xgi-8ky!uf780^ylxc#0dcq'
-#config('DJANGO_SECRET_KEY')
-#'django-insecure--o4195r3iq2hum1r^54!vq%wdd_xgi-8ky!uf780^ylxc#0dcq'
+#SECRET_KEY = config('SECRET_KEY', default='clave_falsa_temporal')
+BASE_DIR = Path(__file__).resolve().parent.parent
+DOTENV_FILE = BASE_DIR / '.env'
+
+config = Config(RepositoryEnv(str(DOTENV_FILE)))
+SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

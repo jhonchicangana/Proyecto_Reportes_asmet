@@ -7,10 +7,13 @@ __pycache__/
 # Archivos de configuración local
 *.env
 .env
-.DS_Store
+#.DS_Store
 
 # Archivos de base de datos temporales
 *.sqlite3
 
 # Archivos de subida temporal o de descarga
 descargas/
+
+# SET JAVA_HOME=C:\Program Files\Java\jdk-17
+# SET PATH=%JAVA_HOME%\bin;%PATH%

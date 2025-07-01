@@ -96,7 +96,7 @@ def validacion(fecha_aut_param, top_codi_param_str):
         result = cursor.fetchone()# solo una fila
         
         if not result or result[0] is None:
-            return "❌ No se encontraron datos válidos."
+            return "❌ No se encontraron datos."
         else:
             return result[0]
     except Exception as e:
