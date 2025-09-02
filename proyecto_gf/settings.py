@@ -12,11 +12,14 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 import oracledb
-#from decouple import config
 from decouple import Config, RepositoryEnv
 from pathlib import Path
+import os
+import logging
 
-oracledb.init_oracle_client()
+logging.basicConfig(level=logging.DEBUG)
+
+#oracledb.init_oracle_client()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -34,9 +37,11 @@ SECRET_KEY = config('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-#DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = []
+
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/ft005/'  # O la página de inicio general facturas/factura/
 
 
 # Application definition
@@ -52,6 +57,8 @@ INSTALLED_APPS = [
     'planos_gdc',
     'estados_cxp',
     'planos_gds',
+    'usuarios',
+    'ft005',
 ]
 
 MIDDLEWARE = [
@@ -70,7 +77,8 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         #'DIRS': [],
-        'DIRS': [BASE_DIR / 'templates'],
+        #'DIRS': [BASE_DIR / 'templates'], funcional
+        'DIRS': [os.path.join(BASE_DIR, 'usuarios', 'templates','usuarios')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -92,11 +100,6 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
-      #  'NAME' : 'sevendb',
-       # 'USER': 'seven',
-        #'PASSWORD': 'C0b4lt0*2018',
-        #'HOST': '172.16.0.191',            # Ej: '192.168.1.10'
-        #'PORT': '1521',  
     }
 }
 
@@ -137,10 +140,17 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-#STATICFILES_DIRS = [
- #   BASE_DIR / "static",
-#]
+STATICFILES_DIRS = [
+   BASE_DIR / "static",
+]
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Cierra sesión después de 10 minutos (600 segundos) de inactividad
+SESSION_COOKIE_AGE = 1000
+
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
+

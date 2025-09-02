@@ -17,15 +17,23 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.shortcuts import redirect  # <-- AÑADE ESTO
+from django.contrib.auth import views as auth_views
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', lambda request: redirect('estados_cxp:cargar_excel')), 
+    path('', lambda request: redirect('procesos:subir_archivo')), 
+    path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(next_page='login'), name='logout'),
+    
     #path('', include('procesos:procesos.urls')),
     path('facturas/', include('procesos.urls')),
     path('planos_gdc/', include('planos_gdc.urls')),# Aquí conectas la app "generacion_facturas"
     path('estados_cxp/', include('estados_cxp.urls')),
     path('planos_gds/', include('planos_gds.urls')),
+    path('ft005/', include('ft005.urls')), #'ft005'), namespace='ft005')),
+    path('', include('usuarios.urls')),
+
     
 
     #path('', lambda request: redirect('cargar_excel', permanent=False)),

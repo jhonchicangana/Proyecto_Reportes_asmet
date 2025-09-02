@@ -55,8 +55,7 @@ def ejecutar_query_y_exportar(connection, df):
         
         # Crear placeholders dinámicos :nit1, :nit2, etc.
         placeholders = ", ".join([f":nit{i}" for i in range(len(nits))])
-    
-        query = f"SELECT * FROM VW_RPT_SALDO_CXP WHERE NIT IN ({placeholders})"
+        query = f"SELECT * FROM VW_RPT_SALDO_CXP WHERE NIT IN ({placeholders})" 
         
         # Crear el diccionario de parámetros
         params = {f"nit{i}": nits[i] for i in range(len(nits))}

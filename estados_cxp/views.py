@@ -6,7 +6,12 @@ from django.conf import settings
 from django.http import Http404
 import os
 from os.path import basename
+from django.contrib.auth.decorators import login_required
+from django.http import StreamingHttpResponse
+from wsgiref.util import FileWrapper  # al inicio del archivo
 
+
+@login_required
 def cargar_excel(request):
     archivo_generado = None
     error = None
@@ -40,10 +45,20 @@ def cargar_excel(request):
     'archivo_generado': basename(archivo_generado) if archivo_generado else None,
     'error': error,
 })
+@login_required      
 def descargar_plano(request, nombre_archivo):
     file_path = os.path.join(settings.BASE_DIR,'descargas', nombre_archivo)
     
+   # if os.path.exists(file_path):
+    #    return FileResponse(open(file_path, 'rb'), as_attachment=True, filename=os.path.basename(file_path))
+    #else:
+     #   raise Http404("El archivo no fue encontrado.")
+
+    
     if os.path.exists(file_path):
-        return FileResponse(open(file_path, 'rb'), as_attachment=True, filename=os.path.basename(file_path))
+        wrapper = FileWrapper(open(file_path, 'rb'))
+        response = StreamingHttpResponse(wrapper, content_type='application/octet-stream')
+        response['Content-Disposition'] = f'attachment; filename="{os.path.basename(file_path)}"'
+        return response
     else:
         raise Http404("El archivo no fue encontrado.")

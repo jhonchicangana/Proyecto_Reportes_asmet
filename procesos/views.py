@@ -10,16 +10,17 @@ import uuid
 from datetime import datetime
 from io import BytesIO
 from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
 
 
-
+@login_required
 
 # Para manejar rutas y archivos
 # Create your views here.
 
 def menu_principal(request):
     return render(request, 'procesos/menu.html')
-
+@login_required
 def subir_archivo(request):
     
     filas = None
@@ -168,7 +169,7 @@ def subir_archivo(request):
          'filas': filas,
         'archivo_generado': archivo_generado})
             
-            
+@login_required            
 def descargar_archivo(request):
         filename = request.session.get('archivo_generado', None)
         print(f"DEBUG: archivo_generado en sesión = {filename}")  # 👈 para revisar en consola

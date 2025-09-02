@@ -11,6 +11,8 @@ os.makedirs(download_folder, exist_ok=True)
 
  # --- validar el estado cxp_esta ya que pueden estar en estado A , luego revisar en po_corpa con top_codi y cor_nume en 213 
 
+
+
 def process_file(fecha_pago_param, fecha_aut_param,top_codi_param):
     """
     Procesa el archivo subido, ejecuta las consultas y genera el archivo Excel de resultados.
@@ -74,7 +76,6 @@ def validacion(fecha_aut_param, top_codi_param_str):
                                 INNER JOIN PO_CXPAG CX ON DE.CXP_CONT = CX.CXP_CONT AND DE.EMP_CODI = CX.EMP_CODI
                                 INNER JOIN PO_FACTU FA ON CX.FAC_CONT = FA.FAC_CONT AND CX.EMP_CODI = FA.EMP_CODI
                                 INNER JOIN PO_PVDOR PV ON CX.PVD_CODI = PV.PVD_CODI AND CX.EMP_CODI = PV.EMP_CODI
-                                LEFT JOIN BI_TIPOS_OPERACION_TODOS BI ON CX.TOP_CODI = BI.TOP_CODI
                                 WHERE CO.COR_FECH = TO_DATE(:fecha_aut_param, 'DD/MM/YYYY') 
                                     AND   CO.TOP_CODI IN ({top_codi_placeholders})
                                     AND   CO.COR_ESTA = 2
@@ -145,7 +146,7 @@ def insert_gearp_data(fecha_pago_param,fecha_aut_param): #, top_codi_param_str
                         (
                             SELECT CO.TOP_CODI,
                                 CO.COR_FECH,
-                                BI.DEPARTAMENTO,
+                                ARB_NO01 AS DEPARTAMENTO,
                                 CASE 
                                         WHEN CO.TOP_CODI IN (3402, 3407) THEN 'EVENTO' 
                                         WHEN CO.TOP_CODI IN (3065, 3066, 3409) THEN 'ACUERDO' 
@@ -157,21 +158,22 @@ def insert_gearp_data(fecha_pago_param,fecha_aut_param): #, top_codi_param_str
                             INNER JOIN PO_CXPAG CX ON DE.EMP_CODI = CX.EMP_CODI AND DE.CXP_CONT = CX.CXP_CONT
                             INNER JOIN PO_FACTU FA ON CX.EMP_CODI = FA.EMP_CODI AND CX.FAC_CONT = FA.FAC_CONT
                             INNER JOIN PO_PVDOR PV ON CX.EMP_CODI = PV.EMP_CODI AND CX.PVD_CODI = PV.PVD_CODI
-                            LEFT JOIN BI_TIPOS_OPERACION_TODOS BI ON CX.TOP_CODI = BI.TOP_CODI
+                            LEFT JOIN GN_ARBOL AR  ON AR.ARB_CONT = FA.ARB_SUCU
                             WHERE CO.COR_FECH = TO_DATE(:fecha_aut_param, 'DD/MM/YYYY') 
                             AND   CO.COR_ESTA = 2
                                     AND   CX.CXP_SALD > 0    
                                     AND   CX.COR_CONT > 0
                                     AND   CX.CXP_ESTA = 'B'
-                                    AND   CX.GEA_CONT IS NULL              
-                            GROUP BY  CO.TOP_CODI, CO.COR_FECH,  BI.DEPARTAMENTO, 
+                                    AND   CX.GEA_CONT IS NULL       
+                                    AND TAR_CODI = 2       
+                            GROUP BY  CO.TOP_CODI, CO.COR_FECH,  ARB_NO01, 
                                     CASE 
                                             WHEN CO.TOP_CODI IN (3402, 3407) THEN 'EVENTO'
                                             WHEN CO.TOP_CODI IN (3065, 3066, 3409) THEN 'ACUERDO' 
                                             WHEN CO.TOP_CODI IN (3400) THEN 'CAPITA' 
                                             WHEN CO.TOP_CODI IN (3404) THEN 'PGP'
                                     END 
-                            ORDER BY DEPARTAMENTO ASC
+                            ORDER BY ARB_NO01 ASC
                         )
             """
             # Crear diccionario de parámetros dinámico
@@ -225,8 +227,7 @@ def update_gea_cont(fecha_aut_param):
                         SELECT  CX.CXP_CONT
                             ,CO.COR_FECH
                             ,CO.TOP_CODI
-                            ,BI.TIPO_CONTRATO
-                            ,BI.DEPARTAMENTO
+                            ,ARB_NO01 AS DEPARTAMENTO
                             ,CX.CXP_SALD
                             ,CO.COR_NUME
                             ,CX.FAC_NFAP
@@ -236,13 +237,14 @@ def update_gea_cont(fecha_aut_param):
                         INNER JOIN PO_CXPAG CX ON DE.EMP_CODI = CX.EMP_CODI AND DE.CXP_CONT = CX.CXP_CONT
                         INNER JOIN PO_FACTU FA ON CX.EMP_CODI = FA.EMP_CODI AND CX.FAC_CONT = FA.FAC_CONT
                         INNER JOIN PO_PVDOR PV ON CX.EMP_CODI = PV.EMP_CODI AND CX.PVD_CODI = PV.PVD_CODI
-                        LEFT JOIN BI_TIPOS_OPERACION_TODOS BI ON CX.TOP_CODI = BI.TOP_CODI
+                        LEFT JOIN GN_ARBOL AR  ON AR.ARB_CONT = FA.ARB_SUCU
                         WHERE CO.COR_FECH = TO_DATE(:fecha_aut_param, 'DD/MM/YYYY')
                         AND     CO.COR_ESTA = 2
                                     AND   CX.CXP_SALD > 0    
                                     AND   CX.COR_CONT > 0
                                     AND   CX.CXP_ESTA = 'B'
                                     AND   CX.GEA_CONT IS NULL 
+                                    AND TAR_CODI = 2
                         )
                         ) FA
                         INNER JOIN TS_GEARP GE ON FA.DESCRIPCION_PLANO = REGEXP_SUBSTR (GE.GEA_DESC, 'G[^,]*')

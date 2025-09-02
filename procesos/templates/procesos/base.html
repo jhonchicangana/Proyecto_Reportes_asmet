@@ -51,19 +51,48 @@
             <img src="{% static 'procesos/logo.png' %}" alt="Logo Asmet" style="width: 90px; margin-right: 5px; ">
             <h2 style="margin:0; color:#0F9588;" >Proyectos Asmet Salud</h2>
         </div>
-        
+
+               
         <div style="align-items: center; ">           
             <a href="{% url 'planos_gds:generar_plano' %}">📊 Generacíon Plano GDS</a>
             <a href="{% url 'planos_gdc:generar_plano' %}">📊 Generacíon Plano GDC</a>
             <a href="{% url 'procesos:subir_archivo' %}"> 📊 Generacíon De Facturas </a>
-            <a href="{% url 'estados_cxp:cargar_excel' %}">📊 Generación Estados CXP</a>           
+            <a href="{% url 'estados_cxp:cargar_excel' %}">📊 Generación Estados CXP</a>
+            <a href="{% url 'ft005:index_ft005' %}"> 📊 Generación Ft005</a>
         </div>
-    </div>
 
+
+        <!-- BOTON PARA CERRAR SESION -->
+        <form method="post" action="{% url 'logout' %}" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-button">Cerrar sesión</button>
+        </form>
+        
+        <!-- Estilos CSS para el botón  0F9588-->
+        <style>
+            .logout-button {
+                background-color: #0F9588; 
+                color: white;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: background-color 0.3s ease;
+            }
+        
+            .logout-button:hover {
+                background-color: #c0392b;
+            }
+        </style>
+    </div>
+     
     <div class="content">
         {% block content %}
         {% endblock %}
     </div>
+
+
 </body>
 
 </html>

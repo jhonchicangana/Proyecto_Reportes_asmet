@@ -23,7 +23,7 @@ class PlanoGsForm(forms.Form):
         required=True
     )
      
-     valor_validacion = forms.DecimalField(
+     valor_validacion = forms.IntegerField(
         label="Ingrese valor total",
         required=True,
         min_value=0,
